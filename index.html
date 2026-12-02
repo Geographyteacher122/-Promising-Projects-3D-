@@ -68,7 +68,7 @@ body.ar #cam{display:block}
 .chip[aria-pressed="false"]{opacity:.4}
 .chip.static{cursor:default}
 
-#credit{padding:2px 10px 4px;text-align:center;font-size:10.5px;color:#1d3f73;letter-spacing:.2px;z-index:5}
+#credit{padding:2px 10px 5px;text-align:center;font-size:clamp(13px,1.7vw,17px);font-weight:800;color:#12305f;letter-spacing:.2px;z-index:5}
 body.ar #credit{color:#fff;text-shadow:0 1px 3px #000}
 
 /* ---------- اللوحة الجانبية ---------- */
@@ -149,7 +149,7 @@ body.ar #tilt,body.ar #reset{display:none}
 .itx{position:absolute;inset-inline:12%;top:23%;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vw,18px);text-align:center;color:#fff;text-shadow:0 3px 18px #0a2a5aaa}
 .itx h1{font-size:clamp(22px,4.4vw,58px);font-weight:900;line-height:1.35}
 .itx p{font-size:clamp(13px,1.8vw,19px);line-height:1.9;max-width:640px;font-weight:700}
-.icredit{position:absolute;inset-inline:0;bottom:8px;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 4px #0a2a5acc;font-weight:700}
+.icredit{position:absolute;inset-inline:0;bottom:10px;text-align:center;font-size:clamp(13px,1.9vw,19px);color:#fff;text-shadow:0 2px 6px #0a2a5add;font-weight:800;padding:0 10px}
 @media (max-aspect-ratio:1/1){
   #intro{background:linear-gradient(#3a86e6,#1d57ad);justify-content:center}
   .ih{width:100%;aspect-ratio:auto;display:flex;flex-direction:column;max-height:none}
