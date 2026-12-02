@@ -941,7 +941,9 @@ var G=null;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a}
 var DIRS=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
 function dirText(dx,dz){var a=Math.atan2(dx,-dz);var k=Math.round(a/(Math.PI/4));return DIRS[(k+8)%8]}
-function onTap(){if(MM&&(mode==='explore'||mode==='ar'))closeProject(true)}
+function onTap(x,y){
+  if(mode==='ar'&&!AG&&x!=null){var best=null,bd=48;PROJ.forEach(function(p){if(!p.bs)return;var d=Math.hypot(p.bs.x-x,p.bs.y-y);if(d<bd){bd=d;best=p}});if(best){showProject(best.id);return;}}
+  if(MM&&(mode==='explore'||mode==='ar'))closeProject(true)}
 function pinsReset(){PROJ.forEach(function(p){p.neutral=false;p.el.classList.remove('neutral','sel','show','pop','blank','over','shake')})}
 function gameIntro(){
   panel.className='modal';resize();G={stage:0,pts:0};hidePins();clearGlow();selectedId=null;setLegend(false);showGovNames=true;pinsReset();
@@ -1299,7 +1301,7 @@ window.addEventListener('resize',function(){resize()});
 if(window.ResizeObserver)new ResizeObserver(function(){resize()}).observe(stage);
 resize();setView({yaw:0,pitch:PITCH3D},true);exploreHome();
 requestAnimationFrame(frame);
-window.__omanApp={S:S,T:T,PROJ:PROJ,proj:proj,unproj:unproj,setMode:setMode,showProject:showProject,get G(){return G},get W(){return W},get H(){return H},GH:GH};
+window.__omanApp={S:S,T:T,PROJ:PROJ,proj:proj,unproj:unproj,setMode:setMode,showProject:showProject,get G(){return G},get W(){return W},get H(){return H},GH:GH,agReview:function(){agReview()}};
 })();
 </script>
 </body>
