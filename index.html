@@ -300,14 +300,15 @@ body.ag #agcard{display:flex}
 body.ag #arl{display:none!important}
 body.ag #cv{opacity:var(--mv,1)}body.ag .pin{opacity:var(--mv,1)}
 #orbs{position:absolute;inset:0;pointer-events:none;z-index:1050;display:none;overflow:hidden}body.ag #orbs{display:block}body.mm #orbs{display:none}
-.orb{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;pointer-events:auto;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#fff,#ffb36b 45%,#ff7a1f);box-shadow:0 0 0 7px #ff8a3d55,0 0 30px #ffc58a;display:none;place-items:center;padding:0;will-change:transform}
-.orb i{font-style:normal;font-weight:900;font-size:32px;color:#c2480b;animation:orbp 1.5s ease-in-out infinite;display:block}
+.orb{position:absolute;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;pointer-events:auto;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#fff,#ffb36b 45%,#ff7a1f);box-shadow:0 0 0 7px #ff8a3d55,0 0 30px #ffc58a;display:none;place-items:center;padding:0;will-change:transform}
+.orb em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;font-style:normal;font-weight:900;font-size:12px;color:#fff;background:#c2480b;padding:2px 9px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 6px #0006}.orb i{font-style:normal;font-weight:900;font-size:40px;color:#c2480b;animation:orbp 1.5s ease-in-out infinite;display:block}
 @keyframes orbp{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+#radar{position:absolute;left:50%;bottom:12px;margin-left:-48px;width:96px;z-index:1060;display:none;pointer-events:none;text-align:center}body.ag #radar{display:block}body.mm #radar{display:none}#radar svg{display:block;width:96px;height:96px;filter:drop-shadow(0 4px 8px #0008)}#radar span{position:absolute;left:0;right:0;bottom:-2px;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}@media (max-height:500px){#radar{width:72px;margin-left:-36px;bottom:6px}#radar svg{width:72px;height:72px}}
 #aim{position:absolute;top:50%;margin-top:-22px;z-index:1060;display:none;align-items:center;gap:6px;padding:8px 12px;border-radius:24px;background:#0b1830e8;color:#fff;font-weight:900;font-size:13px;pointer-events:none;box-shadow:0 6px 16px #0006}
 #aim.on{display:flex}#aim.r{right:10px}#aim.l{left:10px;flex-direction:row-reverse}#aim.l svg{transform:scaleX(-1)}#aim svg{width:22px;height:22px;animation:aimn .8s ease-in-out infinite alternate}@keyframes aimn{to{transform:translateX(4px)}}#aim.l svg{animation-name:aiml}@keyframes aiml{from{transform:scaleX(-1) translateX(0)}to{transform:scaleX(-1) translateX(4px)}}
 body.mm #toast{display:none!important}
 #ret{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;z-index:1100;display:none;filter:drop-shadow(0 2px 6px #0008)}#ret.on{display:block}#ret.lock{transform:scale(1.12)}#ret svg{display:block;width:100%;height:100%}
-body.ag #toast{top:auto;bottom:62px}
+body.ag #toast{top:auto;bottom:176px}
 body[data-m=ar] #panel.mini{top:auto;bottom:10px;left:10px;transform:none}
 @media (max-width:820px),(max-aspect-ratio:1/1){.agclue{font-size:13.5px;min-height:4.4em}#agcard{padding:6px 9px}}
 .mmn.b{padding:6px 8px}.bub{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -381,7 +382,7 @@ body.mm #arl{visibility:hidden}
     <section id="stage" aria-label="خريطة سلطنة عُمان ثلاثية الأبعاد">
       <video id="cam" playsinline muted></video>
       <canvas id="cv"></canvas>
-      <svg id="mml"></svg><div id="pins"></div><div id="mm"></div><div id="orbs" aria-hidden="false"></div><div id="aim"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div><div id="agcard" aria-live="polite"></div><div id="ret" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#ffffffcc" stroke-width="4"/><circle id="retc" cx="42" cy="42" r="34" fill="none" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="214" transform="rotate(-90 42 42)"/><path d="M42 2v14M42 68v14M2 42h14M68 42h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="42" r="3.500" fill="#fff"/></svg></div><div id="arl"></div>
+      <svg id="mml"></svg><div id="pins"></div><div id="mm"></div><div id="orbs" aria-hidden="false"></div><div id="radar" aria-hidden="true"><svg viewBox="-50 -50 100 100"><circle r="47" fill="#0b1830d9" stroke="#ffffff88" stroke-width="2"/><circle r="24" fill="none" stroke="#ffffff33"/><path d="M0 0L-24 -41A47 47 0 0 1 24 -41z" fill="#ffffff2e"/><path d="M0 -16l-4 8h8z" fill="#fff"/><g id="rdots"></g></svg><span>الرادار</span></div><div id="aim"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div><div id="agcard" aria-live="polite"></div><div id="ret" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#ffffffcc" stroke-width="4"/><circle id="retc" cx="42" cy="42" r="34" fill="none" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="214" transform="rotate(-90 42 42)"/><path d="M42 2v14M42 68v14M2 42h14M68 42h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="42" r="3.500" fill="#fff"/></svg></div><div id="arl"></div>
       <button class="cb" id="compass" aria-label="إعادة توجيه الشمال إلى الأعلى"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#5b8bd0" stroke-width="1.5"/><path d="M12 3.500l3 8.500h-6z" fill="#e5402a"/><path d="M12 20.500l-3-8.500h6z" fill="#8aa0c8"/></svg></button>
       <div id="legend"></div>
       <div id="ctrls">
@@ -773,7 +774,7 @@ stage.addEventListener('pointermove',function(e){
   if(nptr===1&&down){
     var dx=p.x-prev.x,dy=p.y-prev.y;
     if(!down.moved&&Math.hypot(p.x-down.x,p.y-down.y)>7)down.moved=true;
-    if(down.moved&&AG&&AR){if(!oriOn){AG.az=wd(AG.az-dx*.13);AG.el=Math.max(-38,Math.min(38,AG.el+dy*.1));}}
+    if(down.moved&&AG&&AR){if(!oriOn){AG.az=wd(AG.az-dx*.28);AG.el=Math.max(-38,Math.min(38,AG.el+dy*.2));}}
     else if(down.moved){userMoved=true;var ny=S.yaw-dx*.0062,np=Math.max(0,Math.min(1.25,S.pitch-dy*.0052));
       if(AR&&oriOn){} else {both('yaw',ny);}
       both('pitch',np);}
@@ -1156,7 +1157,11 @@ var stream=null,oriOn=false,ori0=null;
 function onOri(e){
   if(!AR||e.beta==null)return;
   if(ori0===null&&e.alpha!=null)ori0=e.alpha;
-  if(AG){if(AG.b0===null)AG.b0=e.beta;if(e.alpha!=null)AG.az=wd(-(e.alpha-ori0));AG.el=Math.max(-38,Math.min(38,e.beta-AG.b0));oriOn=true;return;}
+  if(AG){if(e.alpha==null||e.gamma==null)return;
+    var D=Math.PI/180,a=e.alpha*D,b=e.beta*D,g=e.gamma*D,fx=-(Math.cos(a)*Math.sin(g)+Math.sin(a)*Math.sin(b)*Math.cos(g)),fy=-(Math.sin(a)*Math.sin(g)-Math.cos(a)*Math.sin(b)*Math.cos(g)),fz=-(Math.cos(b)*Math.cos(g));
+    var brg=Math.atan2(fx,fy)/D,elv=Math.asin(Math.max(-1,Math.min(1,fz)))/D;
+    if(AG.b0===null){AG.b0=brg;AG.e0=Math.max(-30,Math.min(10,elv));}
+    AG.az=wd(brg-AG.b0);AG.el=Math.max(-40,Math.min(40,elv-AG.e0));AG.ev=(AG.ev||0)+1;oriOn=true;return;}
   var pitch=Math.max(.08,Math.min(1.35,e.beta*Math.PI/180));
   T.pitch=S.pitch=pitch;
   if(e.alpha!=null){var yaw=(e.alpha-ori0)*Math.PI/180;T.yaw=S.yaw=yaw;}
@@ -1173,7 +1178,7 @@ function arPanel(state,msg){
 }
 /* ===== الواقع المعزز: صيد المعلومات في الغرفة ===== */
 var AG=null,agcard=$('#agcard'),retEl=$('#ret'),retC=$('#retc'),orbsEl=$('#orbs'),aimEl=$('#aim');
-var AGN='ابحث حولك في الغرفة عن كبسولات المعلومات المضيئة: حرّك الجهاز أو اسحب بإصبعك، وثبّت الدائرة على الكبسولة لالتقاطها.';
+var AGN='ابحث: دُر حولك بالجهاز أو اسحب الشاشة بإصبعك حتى تظهر كبسولة برتقالية. اتبع السهم والرادار.';
 var FOV=58,GRPS=[['mus',0],['duq',0],['liwa',1],['khaz',2],['palm',0],['abal',1]];
 function wd(a){a%=360;if(a>180)a-=360;if(a<-180)a+=360;return a}
 function gpins(g){return PROJ.filter(function(p){return (p.grp||p.id)===g})}
@@ -1182,10 +1187,10 @@ function agStart(){
   AG={n:0,az:0,el:0,b0:null,held:null,wrong:0,pts:0,orbs:[],found:{},dw:null,last:performance.now(),done:false,mv:1};
   document.body.classList.add('ag');closeMM();selectedId=null;userMoved=false;resize();setView({yaw:0,pitch:.9});
   PROJ.forEach(function(p){visible[p.id]=true;p.neutral=true;p.el.classList.remove('sel','show','pop','tw');p.el.classList.add('neutral','blank')});
-  var base=shuffle([80,125,170,-170,-125,-80]);
+  var base=shuffle([-100,-70,-45,50,75,105]);
   GRPS.forEach(function(g,i){var pr=gpins(g[0])[0],tx=pr.book[g[1]];
-    var o={g:g[0],tx:tx,az:base[i]+(Math.random()*16-8),el:Math.random()*26-8,got:false,el_:null};
-    var b=document.createElement('button');b.className='orb';b.setAttribute('aria-label','كبسولة معلومات');b.innerHTML='<i>؟</i>';
+    var o={g:g[0],tx:tx,az:base[i]+(Math.random()*16-8),el:Math.random()*8-3,got:false,el_:null};
+    var b=document.createElement('button');b.className='orb';b.setAttribute('aria-label','كبسولة معلومات');b.innerHTML='<i>؟</i><em>معلومة</em>';
     b.addEventListener('pointerdown',function(e){e.stopPropagation()});
     b.addEventListener('click',function(e){e.stopPropagation();agGrab(o)});
     orbsEl.appendChild(b);o.el_=b;AG.orbs.push(o);});
@@ -1199,11 +1204,11 @@ function agReveal(p,col){p.neutral=false;p.el.classList.remove('neutral','blank'
 function agGrab(o){
   if(!AG||AG.done||AG.held||o.got||MM)return;
   AG.held=o;AG.wrong=0;o.got=true;o.el_.classList.add('gone');AG.dw=null;retC.style.strokeDashoffset=214;
-  agRender('التُقطت المعلومة: «'+esc(o.tx)+'» التفت إلى الخريطة واضغط المشروع الذي تخصّه.');
+  AG.st='held';agRender('التُقطت المعلومة: «'+esc(o.tx)+'» الآن التفت إلى الخريطة (المربع الأخضر في الرادار) واضغط المشروع الذي تخصّه.');
 }
 function agTick(){
   if(!AG)return;var now=performance.now(),dt=Math.min(.1,(now-AG.last)/1000);AG.last=now;
-  var k=W/FOV,cx=W/2,cy=H/2,best=null,bd=56,near=null,nd=999;
+  var k=W/FOV,cx=W/2,cy=H/2,best=null,bd=66,near=null,nd=999;
   AG.orbs.forEach(function(o){
     var dz=wd(o.az-AG.az),x=cx+dz*k,y=cy-(o.el-AG.el)*k;
     var vis=!o.got&&Math.abs(dz)<FOV*.75&&y>-40&&y<H+40;
@@ -1211,6 +1216,9 @@ function agTick(){
     if(vis){o.el_.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';var d=Math.hypot(x-cx,y-cy);if(d<bd){bd=d;best=o}}
     if(!o.got&&Math.abs(dz)<nd){nd=Math.abs(dz);near=o}
   });
+  var rd='',rr=34;AG.orbs.forEach(function(o){if(o.got)return;var th=wd(o.az-AG.az)*Math.PI/180;rd+='<circle cx="'+(Math.sin(th)*rr).toFixed(1)+'" cy="'+(-Math.cos(th)*rr).toFixed(1)+'" r="5.500" fill="#ff8a3d" stroke="#fff" stroke-width="1.500"/>'});
+  var tm=wd(0-AG.az)*Math.PI/180;rd+='<rect x="'+(Math.sin(tm)*rr-5).toFixed(1)+'" y="'+(-Math.cos(tm)*rr-5).toFixed(1)+'" width="10" height="10" rx="2" fill="'+(AG.held?'#2fcf6f':'#7fd0ff')+'" stroke="#fff" stroke-width="1.500"/>';
+  $('#rdots').innerHTML=rd;
   var mv=Math.max(0,Math.min(1,1-(Math.abs(AG.az)-14)/28));AG.mv=mv;stage.style.setProperty('--mv',mv.toFixed(2));
   if(AG.done||MM){retEl.classList.remove('on');aimEl.className='';return;}
   var seek=!AG.held;retEl.classList.toggle('on',seek);
@@ -1218,6 +1226,7 @@ function agTick(){
     if(best&&AG.dw&&AG.dw.o===best)AG.dw.t+=dt;else if(best)AG.dw={o:best,t:0};else if(AG.dw){AG.dw.t=Math.max(0,AG.dw.t-dt*2);if(AG.dw.t<=0)AG.dw=null;}
     var pr=AG.dw?Math.min(1,AG.dw.t/1):0;retC.style.strokeDashoffset=(214*(1-pr)).toFixed(1);retEl.classList.toggle('lock',!!best);
     if(AG.dw&&AG.dw.t>=1){var o2=AG.dw.o;agGrab(o2);return;}
+    var st=best?'lock':'seek';if(AG.st!==st){AG.st=st;agRender(best?'ظهرت كبسولة! ثبّت الدائرة البرتقالية عليها لالتقاطها.':AGN);}
   }
   var tg=AG.held?0:(near?near.az:0),diff=wd(tg-AG.az);
   if(Math.abs(diff)>(AG.held?24:30)){aimEl.className='on '+(diff>0?'r':'l');aimEl.querySelector('span').textContent=AG.held?'الخريطة':'كبسولة';}
@@ -1229,7 +1238,7 @@ function agDeliver(p){
     var gain=AG.wrong===0?3:AG.wrong===1?2:1;AG.pts+=gain;AG.found[g]=1;AG.n++;AG.held=null;
     gpins(g).forEach(function(q){agReveal(q,SECT[q.sector].color)});
     if(AG.n>=GRPS.length){AG.done=true;agEnd();}
-    else agRender('صحيح! أُغلق ملف «'+esc(p.ttl||p.name)+'». أغلق بطاقة المشروع ثم ابحث عن كبسولة أخرى.');
+    else {AG.st=null;agRender('صحيح! اكتمل ملف «'+esc(p.ttl||p.name)+'». أغلق بطاقة المشروع ثم ابحث عن كبسولة أخرى.');}
     openMM(p);
   }else{
     AG.wrong++;p.el.classList.remove('shake');void p.el.offsetWidth;p.el.classList.add('shake');
@@ -1248,21 +1257,21 @@ function agReview(){
   setHint('اضغط على اسم أي مشروع لعرض خريطته الذهنية');
 }
 async function startAR(){
+  var oriP=null;try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')oriP=DeviceOrientationEvent.requestPermission();}catch(_){}
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
     var v=$('#cam');v.srcObject=stream;await v.play();
   }catch(e){arPanel('err','تعذّر تشغيل الكاميرا. تأكد من السماح للمتصفح باستخدامها، وأن الصفحة تُفتح عبر رابط آمن (https).');return;}
   try{
-    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-      var r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw 0;}
+    if(oriP){var r=await oriP;if(r!=='granted')throw 0;}
     ori0=null;oriOn=false;window.addEventListener('deviceorientation',onOri);
   }catch(_){}
   AR=true;document.body.classList.add('ar');showGovNames=false;
   showAllPins(false);setLegend(false);
   userMoved=false;setView({yaw:0,pitch:.9});T.zoom=S.zoom=fitZoom*.82;
   arPanel('on');agStart();
-  if(!oriOn)toast('لم تتوفر مستشعرات الحركة؛ اسحب بإصبعك لتدوير الخريطة.');
+  setTimeout(function(){if(AG&&!AG.ev){oriOn=false;toast('لم تعمل مستشعرات الحركة؛ اسحب الشاشة بإصبعك لتدور وتبحث عن الكبسولات.');}},1800);
 }
 function stopAR(){
   agClear();AG=null;document.body.classList.remove('ag');agcard.innerHTML='';PROJ.forEach(function(p){p.el.classList.remove('blank','neutral')});
