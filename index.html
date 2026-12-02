@@ -15,9 +15,9 @@
   --ff:"Tajawal","Cairo","Segoe UI","Noto Sans Arabic","Noto Naskh Arabic","DejaVu Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg0);color:var(--txt);font-family:var(--ff);touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;overflow:clip;background:var(--bg0);color:var(--txt);font-family:var(--ff);touch-action:none;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
-#app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+#app{position:fixed;inset:0;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
   background:radial-gradient(130% 100% at 70% -10%,#d9eeff 0%,#9fd0f8 42%,#5ea2e6 100%)}
 body.ar #app{background:#000}
 
@@ -127,6 +127,26 @@ details p{line-height:1.9;color:var(--mut)}
 .rank{font-size:34px;font-weight:900;text-align:center;line-height:1.2}
 .big{font-size:44px;font-weight:900;direction:ltr;text-align:center;background:linear-gradient(135deg,var(--pink),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 
+/* لعبة التوصيل */
+.pin.blank .head svg{display:none}
+.pin.blank .head::after{content:"؟";font-weight:900;font-size:22px;color:#4a628a;line-height:1}
+.pin.blank .head{animation:bl 1.8s ease-in-out infinite}
+@keyframes bl{50%{box-shadow:0 0 0 8px #ff8a3d33,0 6px 16px #0a2a5a66}}
+.pin.over .head{transform:scale(1.35);border-color:#ff8a3d;box-shadow:0 0 0 7px #ff8a3d44,0 0 24px #ff8a3d}
+.pin.shake .head{animation:shake .45s}
+.gcards{display:grid;grid-template-columns:1fr;gap:7px}
+.gcard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:13.5px;font-weight:800;line-height:1.6;text-align:start;min-height:54px;touch-action:none;cursor:grab;position:relative;transition:transform .15s,box-shadow .15s}
+.gcard::before{content:"⋮⋮";font-size:16px;color:var(--mut);letter-spacing:-3px;flex:none}
+.gcard:active{transform:scale(.98)}
+.gcard.sel{border-color:#ff8a3d;box-shadow:0 0 0 4px #ff8a3d33}
+.gcard.done{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);cursor:default;opacity:.85}
+.gcard.done::before{content:"✓";color:var(--c);font-size:18px;letter-spacing:0}
+.gcard.shake{animation:shake .45s;border-color:var(--bad)}
+.gcard.ghost{position:fixed;z-index:60;pointer-events:none;width:230px;box-shadow:0 14px 30px #0a2a5a77;border-color:#ff8a3d;transform:rotate(-2deg)}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;display:none}
+#gl.on{display:block}
+.chipghost{position:fixed;z-index:60;pointer-events:none;padding:9px 14px;border-radius:14px;background:#fff;border:2.5px solid #ff8a3d;font-weight:900;font-size:14px;box-shadow:0 12px 26px #0a2a5a66;color:var(--txt)}
+@media (max-width:820px),(max-aspect-ratio:1/1){.gcards{grid-template-columns:1fr 1fr;gap:6px}.gcard{font-size:12px;padding:7px 8px;min-height:50px;line-height:1.5;gap:5px}.gcard::before{font-size:13px}.gcard.ghost{width:180px}}
 /* إنفوجرافيك المعلومات */
 .info{display:flex;flex-direction:column;gap:0;position:relative}
 .fact{display:flex;align-items:center;gap:12px;padding:8px 0;position:relative;opacity:0;transform:translateY(10px);animation:fin .5s ease forwards}
@@ -196,6 +216,64 @@ body.ar #tilt,body.ar #reset{display:none}
 .pg{animation:ping 1.6s ease-out infinite}
 .dg{animation:drag 3s ease-in-out infinite}
 
+
+/* لا شريط جانبي: الخريطة بعرض الشاشة كاملًا */
+#main{flex-direction:column;min-width:0}
+#stage{order:1}
+#panel{display:none}
+body[data-m=game] #panel{display:flex;order:2;width:auto;margin:0 8px 6px;flex:none;height:176px;min-height:0;max-height:none;padding:8px 10px;gap:6px;border-radius:16px;overflow:hidden;touch-action:pan-x}
+body[data-m=game] #panel.modal{position:absolute;order:0;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92%);height:auto;max-height:86%;overflow:auto;padding:16px;gap:10px;z-index:9;margin:0;touch-action:pan-y}
+body[data-m=game] #panel.modal.end{top:auto;bottom:12px;transform:translateX(-50%);width:min(380px,94%)}
+body[data-m=ar] #panel{display:flex;position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:min(420px,92%);height:auto;max-height:50%;margin:0;z-index:9;overflow:auto;padding:12px}
+body[data-m=ar] #panel.mini{bottom:auto;top:8px;width:auto;padding:4px;background:transparent;border:0;backdrop-filter:none}
+#panel.dock .ph h2{font-size:14px;line-height:1.3}
+#panel.dock .gcards{width:100%;min-width:0;max-width:100%;flex:none;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 4px;touch-action:pan-x;scrollbar-width:none}
+#panel.dock .gcards::-webkit-scrollbar{display:none}
+#panel.dock .gcard{flex:0 0 auto;width:min(210px,64vw);min-height:60px;touch-action:pan-x;font-size:13px;padding:7px 10px;line-height:1.5}
+#panel.dock .fb{width:100%;min-height:0;height:40px;padding:4px 10px;font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#panel.dock .docks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#panel.dock .dock{min-height:62px;flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:12.5px;padding:5px}
+#panel.dock .dock svg{width:22px;height:22px}
+@media (max-width:820px),(max-aspect-ratio:1/1){body[data-m=game] #panel{height:168px}#panel.dock .gcard{width:min(170px,60vw);font-size:12px}#panel.dock .dock{font-size:11px}}
+/* الخريطة الذهنية داخل الخريطة */
+#mm{position:absolute;inset:0;pointer-events:none;z-index:1200}
+#mml{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+#mml path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease}
+#mml.in path{stroke-dashoffset:0}
+#mml circle{opacity:0;transition:opacity .3s .5s}#mml.in circle{opacity:1}
+.mmn{position:absolute;left:0;top:0;pointer-events:auto;background:#fffffff4;border:2px solid var(--c);border-radius:16px;padding:8px 10px;box-shadow:0 8px 22px #0a2a5a40;opacity:0;transform:scale(.55);transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1);touch-action:none;-webkit-user-select:none;user-select:none}
+#mm.in .mmn{opacity:1;transform:none}
+.mmn.f{display:flex;gap:9px;align-items:center;font-size:13.5px;font-weight:800;line-height:1.6;color:var(--txt)}
+.mmn .ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);border:2px solid var(--c);color:var(--c)}
+.mmn .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mmn.t{border-width:2.5px;background:color-mix(in srgb,var(--c) 9%,#fff)}
+.mmn.t h3{font-size:16px;line-height:1.45;margin:4px 0}
+.mmn.t h3 small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.mmh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mmx{width:30px;height:30px;border-radius:50%;background:#10264a14;font-size:20px;line-height:1;display:grid;place-items:center;flex:none}
+.mmnav{display:flex;gap:6px;margin-top:6px}
+.mmnav button{flex:1;min-height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:800}
+.mmn.s .stats{gap:5px}.mmn.s .stat{padding:5px 2px;border-radius:12px}.mmn.s .stat b{font-size:18px}.mmn.s .stat span{font-size:11.5px}
+.mmn.fm{font-size:12.5px;font-weight:700;line-height:1.7;color:var(--txt)}
+.mmn.fm b{display:block;font-size:13px;margin-bottom:2px;color:var(--c)}
+.mmn.fm .ft{max-height:2.3em;overflow:hidden;color:var(--mut)}
+.mmn.fm.open .ft{max-height:150px;overflow:auto}
+#mm.cmp .mmn{padding:5px 8px;border-radius:13px}
+#mm.cmp .mmn.f{font-size:12px;gap:7px;line-height:1.5}
+#mm.cmp .ico{width:28px;height:28px}#mm.cmp .ico svg{width:16px;height:16px}
+#mm.cmp .mmn.t h3{font-size:14px;margin:2px 0}
+#mm.cmp .mmnav button{min-height:28px}
+body.mm .pin .tag{visibility:hidden!important}
+body.mm .pin:not(.sel){opacity:.4}
+body.mm #legend,body.mm #hint{display:none!important}
+.mmn.b{padding:6px 8px}.bub{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mb{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;transition:transform .15s}
+.mb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mb.act{background:var(--c);color:#fff;transform:scale(1.1)}
+.mmn.cap{font-size:13px;font-weight:800;line-height:1.6;min-height:4.9em;max-height:7em;overflow:auto;color:var(--txt);touch-action:pan-y}
+#mm.cmp .mb{width:36px;height:36px}#mm.cmp .mb svg{width:20px;height:20px}#mm.cmp .mmn.cap{font-size:12px;min-height:4.2em}
+body.mm #arl{visibility:hidden}
+
 /* ---------- هاتف / عمودي ---------- */
 @media (max-width:820px),(max-aspect-ratio:1/1){
   #main{flex-direction:column}
@@ -221,6 +299,14 @@ body.ar #tilt,body.ar #reset{display:none}
   .docks{gap:6px}.dock{min-height:50px;padding:8px;font-size:12px}
 }
 @media (max-height:520px) and (orientation:landscape){
+  body[data-m=game] #panel{height:128px;padding:5px 8px;gap:4px}
+  body[data-m=game] #hint{display:none}
+  #panel.dock .prog{display:none}
+  #panel.dock .gcard{min-height:46px;font-size:11.5px;padding:4px 8px;line-height:1.4;width:170px}
+  #panel.dock .fb{height:26px;-webkit-line-clamp:1;font-size:12px;padding:2px 10px}
+  #panel.dock .dock{min-height:44px;flex-direction:row;font-size:11.5px}
+  #panel.dock .dock svg{width:18px;height:18px}
+  #panel.dock .ph h2{font-size:13px}
   .chip span{display:none}.chip{padding:5px 7px;min-height:28px}
   #panel{width:300px;padding:9px}
   #top{min-height:38px;padding:3px 10px}
@@ -230,7 +316,7 @@ body.ar #tilt,body.ar #reset{display:none}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 </style>
 </head>
-<body>
+<body data-m="explore">
 <div id="app">
   <header id="top">
     <div class="brand">
@@ -250,7 +336,7 @@ body.ar #tilt,body.ar #reset{display:none}
     <section id="stage" aria-label="خريطة سلطنة عُمان ثلاثية الأبعاد">
       <video id="cam" playsinline muted></video>
       <canvas id="cv"></canvas>
-      <div id="pins"></div><div id="arl"></div>
+      <svg id="mml"></svg><div id="pins"></div><div id="mm"></div><div id="arl"></div>
       <button class="cb" id="compass" aria-label="إعادة توجيه الشمال إلى الأعلى"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#5b8bd0" stroke-width="1.5"/><path d="M12 3.500l3 8.500h-6z" fill="#e5402a"/><path d="M12 20.500l-3-8.500h6z" fill="#8aa0c8"/></svg></button>
       <div id="legend"></div>
       <div id="ctrls">
@@ -293,6 +379,7 @@ body.ar #tilt,body.ar #reset{display:none}
     </div>
   </div>
 </div>
+<svg id="gl" aria-hidden="true"><line id="gll" stroke="#ff8a3d" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/><circle id="glc" r="9" fill="#fff" stroke="#ff8a3d" stroke-width="4"/></svg>
 <div id="toast" role="status"></div>
 
 <script>
@@ -322,45 +409,45 @@ var ICON={
 var PIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.200-7-11.300A7 7 0 0 1 19 9.700C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
 
 var PROJ=[
- {id:'mus',name:'محطة مسندم للطاقة',sector:'oil',gov:'mus',mx:432,my:48,
+ {id:'mus',sc:'أكبر استثمار في قطاع الطاقة بمحافظة مسندم',name:'محطة مسندم للطاقة',sector:'oil',gov:'mus',mx:432,my:48,
   loc:'ولاية بُخاء – محافظة مسندم',
   book:['يُعدّ أكبر المشروعات الاستثمارية في قطاع الطاقة بمحافظة مسندم.','يُعزّز إمداد المشاريع الصناعية بالطاقة.'],
   extra:[],
   clue:'أكبر المشروعات الاستثمارية في قطاع الطاقة بمحافظة مسندم.',
   why:'محطة لتوليد الطاقة تُعزّز إمداد المشاريع الصناعية بالطاقة، فهي من مشاريع القطاع النفطي.'},
- {id:'duq',name:'مصفاة الدقم',sector:'oil',gov:'wus',mx:579.5,my:725,
+ {id:'duq',sc:'مشروع مشترك مع دولة الكويت لتكرير النفط',name:'مصفاة الدقم',sector:'oil',gov:'wus',mx:579.5,my:725,
   loc:'ولاية الدقم – محافظة الوسطى',
   book:['مشروع مشترك بين سلطنة عُمان ودولة الكويت.','أحد أكبر مشروعات تكرير النفط في الشرق الأوسط.','يقع على خطوط الشحن البحري الدولي في المحيط الهندي.'],
   extra:[],
   clue:'مشروع مشترك بين سلطنة عُمان ودولة الكويت، وهو أحد أكبر مشروعات تكرير النفط في الشرق الأوسط.',
   why:'مصفاة لتكرير النفط، فهي من مشاريع القطاع النفطي.'},
- {id:'liwa',name:'مجمع لوى لصناعات البوليمر',sector:'ind',gov:'nba',mx:471,my:219,
+ {id:'liwa',sc:'أكبر مشروع للصناعات التحويلية، يوفّر المادة الخام للبلاستيك',name:'مجمع لوى لصناعات البوليمر',sector:'ind',gov:'nba',mx:471,my:219,
   loc:'ميناء صحار الصناعي – محافظة شمال الباطنة',
   book:['أكبر مشروع للصناعات التحويلية.','يوفّر المادة الخام للصناعات البلاستيكية في سلطنة عُمان.'],
   extra:[],
   clue:'أكبر مشروع للصناعات التحويلية، ويوفّر المادة الخام للصناعات البلاستيكية في سلطنة عُمان.',
   why:'مجمع يحوّل الموارد إلى مادة خام للبلاستيك، فهو من الصناعات التحويلية.'},
- {id:'khaz',name:'مدينة خزائن الاقتصادية',sector:'log',gov:'sba',mx:592.4,my:312.5,
+ {id:'khaz',sc:'ميناء بري ومصانع لإعادة التدوير وسوق للخضار والفواكه',name:'مدينة خزائن الاقتصادية',sector:'log',gov:'sba',mx:592.4,my:312.5,
   loc:'ولاية بركاء – محافظة جنوب الباطنة',
   book:['تضمّ ميناءً بريًّا يربط سلطنة عُمان بالأسواق العالمية.','تضمّ مصانع لإعادة التدوير.','تضمّ سوقًا للخضار والفواكه.'],
   extra:[],
   clue:'مدينة تضمّ ميناءً بريًّا يربط سلطنة عُمان بالأسواق العالمية، ومصانع لإعادة التدوير، وسوقًا للخضار والفواكه.',
   why:'مدينة تضمّ ميناءً بريًّا يربط عُمان بالأسواق العالمية، فهي من المشاريع اللوجستية.'},
- {id:'safa',name:'مزرعة الصفا',sub:'ضمن مشروع زراعة المليون نخلة',sector:'food',gov:'dha',mx:375,my:351,
+ {id:'safa',sc:'مزرعة نخيل في الجهة الشمالية الغربية من السلطنة',name:'مزرعة الصفا',sub:'ضمن مشروع زراعة المليون نخلة',sector:'food',gov:'dha',mx:375,my:351,
   loc:'شمال غرب السلطنة – ضمن محافظة الظاهرة بحسب موقعها على خريطة الكتاب',
   book:['أُنشئ مشروع المليون نخلة بأوامر سامية من السلطان قابوس بن سعيد طيّب الله ثراه.','يعتمد على التقنيات الحديثة في مجال الزراعة.','يضمّ 11 مزرعة موزّعة على ست محافظات في سلطنة عُمان.','سعة المزرعة 100 ألف نخلة.'],
   extra:[],
   farms:true,
   clue:'مزرعة تقع في الجهة الشمالية الغربية من السلطنة، وتتبع مشروع زراعة المليون نخلة.',
   why:'مزرعة نخيل ضمن مشروع المليون نخلة الذي يحقق الأمن الغذائي.'},
- {id:'najd',name:'مزرعة النجد',sub:'ضمن مشروع زراعة المليون نخلة',sector:'food',gov:'dho',mx:254.8,my:767.2,
+ {id:'najd',sc:'مزرعة نخيل في الجنوب بمحافظة ظفار',name:'مزرعة النجد',sub:'ضمن مشروع زراعة المليون نخلة',sector:'food',gov:'dho',mx:254.8,my:767.2,
   loc:'ولاية مقشن – محافظة ظفار',
   book:['أُنشئ مشروع المليون نخلة بأوامر سامية من السلطان قابوس بن سعيد طيّب الله ثراه.','يعتمد على التقنيات الحديثة في مجال الزراعة.','يضمّ 11 مزرعة موزّعة على ست محافظات في سلطنة عُمان.','سعة المزرعة 100 ألف نخلة.'],
   extra:[],
   farms:true,
   clue:'مزرعة تتبع مشروع زراعة المليون نخلة، وتقع في الجنوب داخل محافظة ظفار.',
   why:'مزرعة نخيل ضمن مشروع المليون نخلة الذي يحقق الأمن الغذائي.'},
- {id:'abal',name:'مشروع استزراع الصفيلح العُماني',sector:'food',gov:'dho',mx:276,my:1008,
+ {id:'abal',sc:'استزراع كائن بحري من الرخويات للتصدير',name:'مشروع استزراع الصفيلح العُماني',sector:'food',gov:'dho',mx:276,my:1008,
   loc:'ولاية مرباط – محافظة ظفار',
   book:['التصدير للأسواق العالمية.','زيادة المخزون الطبيعي من الصفيلح في سلطنة عُمان.','الصفيلح كائن بحري من الرخويات، يعيش في المناطق الساحلية ذات الشواطئ الصخرية التي تكثر بها الطحالب والأعشاب البحرية.'],
   extra:[],
@@ -471,7 +558,7 @@ function resize(){
   fitZoom=f.zoom;
   if(wasFit){T.zoom=f.zoom;T.ox=f.ox;T.oy=f.oy;S.zoom=T.zoom;S.ox=T.ox;S.oy=T.oy;}
   else{T.zoom=f.zoom*keepZoomRatio;S.zoom=T.zoom;}
-  PROJ.forEach(function(p){p.tw=0;p.ah=0});dirty=true;
+  PROJ.forEach(function(p){p.tw=0;p.ah=0});dirty=true;if(typeof MM!=='undefined'&&MM)setTimeout(function(){if(MM&&MM.bub!==isBub())openMM(PBY[MM.id]);else layoutMM();},0);
 }
 
 function shade(rgb,f){return 'rgb('+Math.round(rgb[0]*f)+','+Math.round(rgb[1]*f)+','+Math.round(rgb[2]*f)+')'}
@@ -609,7 +696,7 @@ function draw(t){
     if((a.lift>.5)!==(b.lift>.5))return a.lift>.5?1:-1;
     return proj(b.ax,0,b.az).w-proj(a.ax,0,a.az).w;});
   var al=AR?.93:1;
-  layoutPins();
+  layoutPins();updateMM();
   for(var i=0;i<order.length;i++)drawGov(order[i],al);
   if(showGovNames)drawNames();
   arl.classList.toggle('on',AR);
@@ -685,7 +772,7 @@ PROJ.forEach(function(p){
   b.setAttribute('aria-label',p.name);
   b.innerHTML='<span class="head">'+ICON[p.sector]+'</span><span class="tag">'+esc(p.name)+'</span>';
   b.addEventListener('click',function(ev){ev.stopPropagation();onPinClick(p)});
-  b.addEventListener('pointerdown',function(ev){ev.stopPropagation()});
+  b.addEventListener('pointerdown',function(ev){ev.stopPropagation();if(mode==='game'&&G&&G.stage===2&&!G.done[p.id])pinDown(ev,p)});
   pinsEl.appendChild(b);p.el=b;p.tag=b.querySelector('.tag');
 });
 var arl=$('#arl');
@@ -718,7 +805,10 @@ function drawArLabels(t){
     if(selectedId===p.id)ring(p.X,p.Z,pinH(p),22+Math.sin(t/260)*3,'#ffffff',.95,2.5);
   });
 }
-function onPinClick(p){if(mode==='explore'||mode==='ar')showProject(p.id)}
+function onPinClick(p){
+  if(mode==='explore'||mode==='ar')showProject(p.id);
+  else if(mode==='game'&&G){if(G.stage===1&&G.sel&&!G.done[p.id])attempt(G.sel,p);}
+}
 
 /* ================= وضع الاستكشاف ================= */
 var panel=$('#panel');
@@ -735,167 +825,232 @@ function hidePins(){PROJ.forEach(function(p){visible[p.id]=false});}
 function clearGlow(){GOV.forEach(function(g){g.glow=null;g.liftT=0});}
 
 function exploreHome(){
-  selectedId=null;clearGlow();showAllPins(false);setLegend(true,true);
+  closeMM();selectedId=null;clearGlow();showAllPins(false);setLegend(true,true);
   PROJ.forEach(function(p){p.el.classList.remove('sel')});
-  panel.innerHTML='<div class="ph"><h2>مشاريع اقتصادية عمانية واعدة</h2></div>'+
-  '<p class="sub">سعت سلطنة عُمان إلى التنويع الاقتصادي بتنفيذ مشاريع متنوعة. اضغط على أيقونة مشروع في الخريطة أو اخترها من القائمة.</p>'+
-  '<div class="list">'+PROJ.map(function(p){var s=SECT[p.sector];
-    return '<button class="item" data-id="'+p.id+'" style="--c:'+s.color+'"><span class="ic">'+ICON[p.sector]+'</span><span><b>'+esc(p.name)+'</b><small>'+s.name+'</small></span></button>';}).join('')+'</div>';
-  $$('.item',panel).forEach(function(b){b.onclick=function(){showProject(b.getAttribute('data-id'))}});
-  setHint('اسحب لتدوير الخريطة · اقرص للتكبير · اضغط على أيقونة مشروع');
+  setHint('اضغط على أيقونة مشروع لتفتح خريطته الذهنية · اسحب لتدوير الخريطة · اقرص للتكبير');
 }
 function showProject(id){
   var p=PBY[id];if(!p)return;selectedId=id;var s=SECT[p.sector];
   PROJ.forEach(function(q){q.el.classList.toggle('sel',q.id===id);q.el.classList.toggle('show',q.id===id)});
   clearGlow();var g=GBY[p.gov];if(g){g.glow=s.color;g.liftT=9;}
   userMoved=true;setView({pitch:Math.max(T.pitch,.8),tx:p.X*.85,tz:p.Z*.85,focus:p.gov==='mus'?2.6:1.9});
-  var i=PROJ.indexOf(p);
-  panel.innerHTML='<div class="ph"><span class="tagc" style="--c:'+s.color+'">'+ICON[p.sector].replace('<svg','<svg width="14" height="14"')+' '+s.name+'</span><button class="btn ghost small" id="back">القائمة</button></div>'+
-  '<h2 style="font-size:18px;line-height:1.45">'+esc(p.name)+(p.sub?'<br><small style="font-size:12.5px;color:var(--mut);font-weight:700">'+esc(p.sub)+'</small>':'')+'</h2>'+
-  '<div class="loc">'+PIN_SVG+'<span>'+esc(p.loc)+'</span></div>'+
-  '<div class="ibadge"><span>من كتاب الدراسات الاجتماعية</span><span class="badge">الوحدة الثالثة</span></div>'+infoHTML(p,s.color)+
-  (p.farms?'<details><summary>مزارع المشروع الإحدى عشرة</summary><p>'+FARMS+'.</p></details>':'')+
-  '<div class="row"><button class="btn ghost small grow" id="prev">السابق</button><button class="btn small grow" id="next">التالي</button></div>';
-  $('#back').onclick=function(){closeProject(true)};
-  $('#prev').onclick=function(){showProject(PROJ[(i+PROJ.length-1)%PROJ.length].id)};
-  $('#next').onclick=function(){showProject(PROJ[(i+1)%PROJ.length].id)};
-  setHint('الأضواء تُظهر موقع المشروع على الخريطة · اضغط «القائمة» للعودة');
+  openMM(p);
+  setHint('اضغط × أو مكانًا فارغًا في الخريطة للإغلاق');
 }
 function closeProject(resetCam){
-  selectedId=null;clearGlow();PROJ.forEach(function(q){q.el.classList.remove('sel','show')});
+  closeMM();selectedId=null;clearGlow();PROJ.forEach(function(q){q.el.classList.remove('sel','show')});
   if(resetCam){userMoved=false;setView({yaw:0,pitch:Math.max(.5,T.pitch)});}
-  if(mode==='explore')exploreHome();else if(mode==='ar'&&AR)arPanel('on');
+  if(mode==='explore')exploreHome();else if(mode==='ar'&&AR)setHint('اضغط على اسم أي مشروع لعرض خريطته الذهنية');
+}
+/* ---- الخريطة الذهنية المصغّرة ---- */
+var MM=null,mmEl=$('#mm'),mmSvg=$('#mml');
+mmEl.addEventListener('pointerdown',function(e){e.stopPropagation()});
+function isBub(){return (W<640)||(H>W*1.1)||H<560}
+function openMM(p){
+  closeMM();var s=SECT[p.sector],col=s.color,i=PROJ.indexOf(p),h=[];
+  document.body.classList.add('mm');
+  h.push('<div class="mmn t" style="--c:'+col+'"><div class="mmh"><span class="tagc" style="--c:'+col+'">'+ICON[p.sector].replace('<svg','<svg width="14" height="14"')+' '+s.name+'</span><button class="mmx" id="mmx" aria-label="إغلاق">×</button></div><h3>'+esc(p.name)+(p.sub?'<small>'+esc(p.sub)+'</small>':'')+'</h3><div class="loc">'+PIN_SVG+'<span>'+esc(p.loc)+'</span></div><div class="mmnav"><button id="mmp">السابق</button><button id="mmn">التالي</button></div></div>');
+  var bub=isBub();
+  if(p.farms)h.push('<div class="mmn s" style="--c:'+col+'"><div class="stats"><div class="stat"><b>11</b><span>مزرعة</span></div><div class="stat"><b>6</b><span>محافظات</span></div><div class="stat"><b>100</b><span>ألف نخلة</span></div></div></div>');
+  var facts=p.book.map(function(x){return {ic:'<svg viewBox="0 0 24 24">'+IC[iconKey(x)]+'</svg>',tx:x}});
+  if(p.farms)facts.push({ic:PIN_SVG,tx:'مزارع المشروع الإحدى عشرة: '+FARMS+'.'});
+  if(bub){
+    h.push('<div class="mmn b" style="--c:'+col+'"><div class="bub">'+facts.map(function(f,k){return '<button class="mb'+(k?'':' act')+'" data-i="'+k+'" aria-label="معلومة '+(k+1)+'">'+f.ic+'</button>'}).join('')+'</div></div>');
+    h.push('<div class="mmn cap" style="--c:'+col+'" id="mmcap">'+esc(facts[0].tx)+'</div>');
+  }else{
+    p.book.forEach(function(x){h.push('<div class="mmn f" style="--c:'+col+'"><span class="ico"><svg viewBox="0 0 24 24">'+IC[iconKey(x)]+'</svg></span><span>'+esc(x)+'</span></div>')});
+    if(p.farms)h.push('<div class="mmn fm" id="mmfm" style="--c:'+col+'"><b>مزارع المشروع الإحدى عشرة (اضغط للتوسيع)</b><div class="ft">'+FARMS+'.</div></div>');
+  }
+  mmEl.innerHTML=h.join('');mmEl.classList.remove('in','cmp');mmSvg.classList.remove('in');
+  var els=[].slice.call(mmEl.children);
+  mmSvg.innerHTML='';var paths=[],dots=[];
+  els.forEach(function(){var pa=document.createElementNS(NS0,'path');pa.setAttribute('pathLength','1');pa.setAttribute('stroke',col);mmSvg.appendChild(pa);paths.push(pa);
+    var c=document.createElementNS(NS0,'circle');c.setAttribute('r','5');c.setAttribute('fill','#fff');c.setAttribute('stroke',col);c.setAttribute('stroke-width','3');mmSvg.appendChild(c);dots.push(c);});
+  MM={id:p.id,bub:bub,facts:facts,els:els,paths:paths,dots:dots,anc:[],hor:true,ready:false,ref:{x:0,y:0},pend:false};
+  $('#mmx').onclick=function(){closeProject(true)};
+  $('#mmp').onclick=function(){showProject(PROJ[(i+PROJ.length-1)%PROJ.length].id)};
+  $('#mmn').onclick=function(){showProject(PROJ[(i+1)%PROJ.length].id)};
+  $$('.mb',mmEl).forEach(function(bt){bt.onclick=function(){$$('.mb',mmEl).forEach(function(x){x.classList.remove('act')});bt.classList.add('act');$('#mmcap').textContent=facts[+bt.getAttribute('data-i')].tx;}});
+  var fm=$('#mmfm');if(fm)fm.onclick=function(){fm.classList.toggle('open');layoutMM()};
+  var mine=MM;setTimeout(function(){if(MM!==mine)return;layoutMM();mmEl.classList.add('in');mmSvg.classList.add('in');els.forEach(function(e,k){e.style.transitionDelay=(k*.09)+'s'});paths.forEach(function(e,k){e.style.transitionDelay=(k*.09)+'s'});},650);
+}
+var NS0='http://www.w3.org/2000/svg';
+function closeMM(){document.body.classList.remove('mm');if(MM){mmEl.innerHTML='';mmSvg.innerHTML='';mmEl.classList.remove('in');MM=null;}}
+function layoutMM(){
+  if(!MM)return;var p=PBY[MM.id];if(!p||!p.hd)return;
+  var px=p.hd.x,py=p.hd.y,els=MM.els,n=els.length,gap=8,top0=54,bot0=H-12;
+  var port=(W<640)||(H>W*1.1),anc=[];
+  function meas(w,i){els[i].style.width=w+'px';return els[i].offsetHeight}
+  mmEl.classList.remove('cmp');
+  var nw=Math.round(Math.min(270,Math.max(200,W*.27))),sp=W-56-(px+34),sl=px-34-14,side=null;
+  if(!port){if(sp>=nw+12&&(sp>=sl||sl<nw+12))side='r';else if(sl>=nw+12)side='l';}
+  if(!port&&side){
+    MM.hor=true;var hs=els.map(function(e,i){return meas(nw,i)}),sum=function(ix){return ix.reduce(function(a,i){return a+hs[i]+gap},-gap)};
+    var all=els.map(function(e,i){return i});
+    if(sum(all)>bot0-top0){mmEl.classList.add('cmp');hs=els.map(function(e,i){return meas(nw,i)});}
+    var groups=[all];
+    if(sum(all)>bot0-top0){var hf=Math.ceil(n/2);groups=[all.slice(0,hf),all.slice(hf)];}
+    var opp=side==='r'?'l':'r',roomOpp=opp==='r'?sp>=nw+12:sl>=nw+12;
+    groups.forEach(function(g,gi){
+      var sd=gi===0?side:(roomOpp?opp:side),Ht=sum(g),x;
+      if(sd==='r')x=Math.min(px+80,W-56-nw);else x=Math.max(px-80-nw,14);
+      if(gi===1&&sd===side)x=sd==='r'?Math.min(x+nw+gap,W-56-nw):Math.max(x-nw-gap,14);
+      var y=Math.max(top0,Math.min(py-Ht/2,bot0-Ht));
+      g.forEach(function(i){els[i].style.left=x+'px';els[i].style.top=y+'px';anc[i]={x:sd==='r'?x:x+nw,y:y+hs[i]/2};y+=hs[i]+gap;});
+    });
+  }else{
+    MM.hor=false;var avail=W-66,hw=Math.floor((avail-gap)/2),full=function(e){return e.classList.contains('t')||e.classList.contains('s')||e.classList.contains('fm')||e.classList.contains('b')||e.classList.contains('cap')};
+    function rows(){var R=[],cur=null;els.forEach(function(e,i){
+        if(full(e)){R.push({items:[i],w:[avail],h:0});cur=null;}
+        else if(cur&&cur.items.length<2){cur.items.push(i);cur.w.push(hw);}
+        else{cur={items:[i],w:[hw],h:0};R.push(cur);}});
+      R.forEach(function(r){r.h=Math.max.apply(null,r.items.map(function(i,k){return meas(r.w[k],i)}));});return R}
+    var R=rows(),Ht=R.reduce(function(a,r){return a+r.h},0)+gap*(R.length-1);
+    var below=(H-py-34-12)>=(py-34-54),ys=below?py+34:top0,ye=below?bot0:py-34,room=ye-ys;
+    if(Ht>room){mmEl.classList.add('cmp');R=rows();Ht=R.reduce(function(a,r){return a+r.h},0)+gap*(R.length-1);}
+    var y=below?ys:Math.max(top0,ye-Ht);
+    R.forEach(function(r){r.items.forEach(function(i,k){var w=r.w[k],x=r.items.length===1?12:(k===0?12+avail-w:12);
+        els[i].style.left=x+'px';els[i].style.top=y+'px';anc[i]={x:x+w/2,y:below?y:y+els[i].offsetHeight};});y+=r.h+gap;});
+  }
+  MM.anc=anc;MM.ready=true;MM.ref={x:px,y:py};
+}
+function updateMM(){
+  if(!MM||!MM.ready)return;var p=PBY[MM.id];if(!p.hd)return;var px=p.hd.x,py=p.hd.y;
+  for(var i=0;i<MM.anc.length;i++){var a=MM.anc[i],d;
+    if(MM.hor){var dx=a.x-px;d='M'+px+','+py+' C'+(px+dx*.55)+','+py+' '+(a.x-dx*.45)+','+a.y+' '+a.x+','+a.y;}
+    else{var dy=a.y-py;d='M'+px+','+py+' C'+px+','+(py+dy*.55)+' '+a.x+','+(a.y-dy*.45)+' '+a.x+','+a.y;}
+    MM.paths[i].setAttribute('d',d);MM.dots[i].setAttribute('cx',a.x);MM.dots[i].setAttribute('cy',a.y);}
+  if(Math.hypot(px-MM.ref.x,py-MM.ref.y)>60&&!MM.pend){MM.pend=true;var mine=MM;setTimeout(function(){if(MM===mine){MM.pend=false;layoutMM();}},450);}
 }
 
 /* ================= اللعبة ================= */
 var G=null;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a}
+var DIRS=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+function dirText(dx,dz){var a=Math.atan2(dx,-dz);var k=Math.round(a/(Math.PI/4));return DIRS[(k+8)%8]}
+function onTap(){if(MM&&(mode==='explore'||mode==='ar'))closeProject(true)}
+function pinsReset(){PROJ.forEach(function(p){p.neutral=false;p.el.classList.remove('neutral','sel','show','pop','blank','over','shake')})}
 function gameIntro(){
-  G={stage:0,pts:0};hidePins();clearGlow();selectedId=null;setLegend(false);showGovNames=true;
-  PROJ.forEach(function(p){p.neutral=false;p.el.classList.remove('neutral','sel','show','pop')});
+  panel.className='modal';resize();G={stage:0,pts:0};hidePins();clearGlow();selectedId=null;setLegend(false);showGovNames=true;pinsReset();
   userMoved=false;setView({yaw:0,pitch:PITCH3D});
   panel.innerHTML='<div class="ph"><h2>مهمة التنمية</h2></div>'+
   '<p class="sub" style="font-size:14px;line-height:1.95">أنت مسؤول تخطيط يوزّع المشاريع الاقتصادية الواعدة على خريطة سلطنة عُمان.</p>'+
-  '<div class="card"><ul><li>المرحلة الأولى: اقرأ وصف المشروع ثم اضغط على موقعه في الخريطة.</li><li>المرحلة الثانية: اسحب كل مشروع إلى القطاع المناسب له.</li></ul></div>'+
+  '<div class="card"><ul><li>المرحلة الأولى: اسحب بطاقة الوصف وأفلتها على أيقونة المشروع في الخريطة.</li><li>المرحلة الثانية: اسحب أيقونة كل مشروع إلى قطاعه المناسب.</li></ul></div>'+
   '<button class="btn" id="gstart">ابدأ المهمة</button>';
-  $('#gstart').onclick=startLocate;
-  setHint('حرّك الخريطة وكبّرها بأصابعك، فالموقع يحتاج إلى نظرة دقيقة');
+  $('#gstart').onclick=startMatch;
+  setHint('حرّك الخريطة وكبّرها بأصابعك لترى المواقع بدقة');
 }
-function dots(){
-  var tot=PROJ.length*2,cur=(G.stage===1?G.i:PROJ.length+G.i);
-  var h='<div class="prog">';for(var k=0;k<tot;k++)h+='<i class="'+(k<cur?'on':k===cur?'cur':'')+'"></i>';return h+'</div>';
-}
+function dots(){var tot=PROJ.length*2,cur=G.stage===1?G.n:PROJ.length+G.n;var h='<div class="prog">';for(var k=0;k<tot;k++)h+='<i class="'+(k<cur?'on':k===cur?'cur':'')+'"></i>';return h+'</div>'}
 function scoreHTML(){return '<span class="score">'+G.pts+'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17l-6 3.400 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>'}
-function startLocate(){
-  G.stage=1;G.order=shuffle(PROJ);G.i=0;G.att=0;G.hint=0;G.pts=0;G.busy=false;
-  hidePins();userMoved=false;setView({yaw:0,pitch:PITCH3D});
-  renderLocate('<span style="color:var(--mut)">اضغط على الخريطة لتحديد الموقع.</span>','');
-}
-function cur(){return G.order[G.i]}
-function renderLocate(msg,cls){
-  var p=cur();
-  panel.innerHTML='<div class="ph"><h2>حدّد الموقع <small style="color:var(--mut);font-size:12px">'+(G.i+1)+'/'+PROJ.length+'</small></h2>'+scoreHTML()+'</div>'+dots()+
-  '<div class="clue">'+esc(p.clue)+'</div>'+
-  '<div class="fb '+(cls||'')+'" id="fb">'+msg+'</div>'+
-  '<div class="row"><button class="btn ghost small grow" id="ghint"'+(G.hint?' disabled':'')+'>تلميح</button></div>';
-  var hb=$('#ghint');if(hb)hb.onclick=function(){
-    G.hint=1;hb.disabled=true;$('#fb').className='fb';$('#fb').innerHTML='يقع المشروع في محافظة <b>'+GOVN[p.gov]+'</b>.';};
-  setHint('اسحب لتدوير الخريطة · اقرص للتكبير · ثم اضغط على الموقع');
-}
-var DIRS=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
-function dirText(dx,dz){var a=Math.atan2(dx,-dz);var k=Math.round(a/(Math.PI/4));return DIRS[(k+8)%8]}
-var HITR=46;
-function onTap(x,y){
-  if(mode!=='game'||!G||G.stage!==1||G.busy)return;
-  var q=unproj(x,y,GH),p=cur();
-  var dx=p.X-q.X,dz=p.Z-q.Z,dist=Math.hypot(dx,dz);
-  if(dist<=HITR){
-    var gain=G.att===0?10:G.att===1?6:3;if(G.hint)gain=Math.max(1,gain-2);
-    G.pts+=gain;G.busy=true;revealPin(p,false);
-    renderLocate('<b>أحسنت!</b> هذا موقع «'+esc(p.name)+'». '+esc(p.loc)+'.','ok');
-    setTimeout(nextLocate,2300);
-  }else{
-    G.att++;taps.push({X:q.X,Z:q.Z,t0:performance.now(),c:'#d92d4a'});
-    if(G.att>=3){
-      G.busy=true;revealPin(p,true);
-      renderLocate('الموقع الصحيح لـ«'+esc(p.name)+'» ظاهر على الخريطة الآن. '+esc(p.loc)+'.','no');
-      setTimeout(nextLocate,3000);
-    }else{
-      var far=dist>260?'أنت بعيد عن الهدف':dist>120?'اقتربت قليلًا':'أنت قريب جدًا';
-      renderLocate('ليس هنا. '+far+'؛ الهدف إلى جهة <b>'+dirText(dx,dz)+'</b> من نقطتك.','no');
-    }
-  }
-}
-function revealPin(p,fail){
-  visible[p.id]=true;p.neutral=false;p.el.classList.remove('neutral');p.el.classList.add('show','pop');
-  bursts.push({X:p.X,Z:p.Z,t0:performance.now(),c:fail?'#d92d4a':SECT[p.sector].color});
-}
-function nextLocate(){
-  if(!G||G.stage!==1)return;
-  G.i++;G.att=0;G.hint=0;G.busy=false;
-  if(G.i>=PROJ.length){startClassify();return;}
-  renderLocate('<span style="color:var(--mut)">اضغط على الخريطة لتحديد الموقع.</span>','');
-}
+function gl(on,x1,y1,x2,y2){var g=$('#gl');g.classList.toggle('on',!!on);if(on){var l=$('#gll'),c=$('#glc');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);c.setAttribute('cx',x2);c.setAttribute('cy',y2);}}
+function stageXY(e){var r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function nearPin(e,max){var q=stageXY(e),best=null,bd=max;PROJ.forEach(function(p){if(!visible[p.id]||!p.hd||G.done[p.id])return;var d=Math.hypot(p.hd.x-q.x,p.hd.y-q.y);if(d<bd){bd=d;best=p}});return best}
 
-/* المرحلة الثانية */
-var drag=null;
-function startClassify(){
-  G.stage=2;G.order=shuffle(PROJ);G.i=0;G.att=0;G.busy=false;G.sel=false;
-  PROJ.forEach(function(p){visible[p.id]=true;p.neutral=true;p.el.classList.add('neutral','show');p.el.classList.remove('pop')});
-  renderClassify('اسحب المشروع إلى القطاع الذي ينتمي إليه، أو اضغط عليه ثم اضغط على القطاع.','');
+/* المرحلة الأولى: وصّل الوصف بالموقع */
+function startMatch(){
+  panel.className='dock';resize();G.stage=1;G.n=0;G.pts=0;G.done={};G.att={};G.hintUsed={};G.sel=null;G.busy=false;G.order=shuffle(PROJ);
+  pinsReset();PROJ.forEach(function(p){visible[p.id]=true;p.neutral=true;p.el.classList.add('neutral','blank')});
+  userMoved=false;setView({yaw:0,pitch:PITCH3D});
+  renderMatch('اسحب بطاقة وأفلتها على الأيقونة التي تصفها، أو اضغط البطاقة ثم الأيقونة.','');
 }
-function renderClassify(msg,cls){
-  var p=G.order[G.i];
-  panel.innerHTML='<div class="ph"><h2>صنّف المشروع <small style="color:var(--mut);font-size:12px">'+(G.i+1)+'/'+PROJ.length+'</small></h2>'+scoreHTML()+'</div>'+dots()+
-  '<div class="token'+(G.sel?' sel':'')+'" id="tok" role="button" tabindex="0">'+PIN_SVG.replace('<svg','<svg width="20" height="20"')+'<span>'+esc(p.name)+'</span></div>'+
-  '<div class="docks">'+Object.keys(SECT).map(function(k){var s=SECT[k];return '<button class="dock" data-k="'+k+'" style="--c:'+s.color+'">'+ICON[k]+'<span>'+s.name+'</span></button>'}).join('')+'</div>'+
+function renderMatch(msg,cls){
+  panel.innerHTML='<div class="ph"><h2>وصّل الوصف بموقعه <small style="color:var(--mut);font-size:12px">'+G.n+'/'+PROJ.length+'</small></h2>'+'<span style="display:flex;gap:8px;align-items:center"><button class="btn ghost small" id="ghint"'+(G.sel?'':' disabled')+' style="min-height:30px;padding:3px 10px;font-size:12px">تلميح</button>'+scoreHTML()+'</span></div>'+dots()+
+  '<div class="gcards">'+G.order.map(function(p){var d=G.done[p.id];return '<div class="gcard'+(d?' done':'')+(G.sel&&G.sel.id===p.id?' sel':'')+'" data-id="'+p.id+'" style="--c:'+SECT[p.sector].color+'" role="button" tabindex="0"><span>'+(d?esc(p.name):esc(p.sc))+'</span></div>'}).join('')+'</div>'+
   '<div class="fb '+(cls||'')+'" id="fb">'+msg+'</div>';
-  PROJ.forEach(function(q){q.el.classList.toggle('sel',q.id===p.id)});selectedId=p.id;
-  var tok=$('#tok');
-  tok.addEventListener('pointerdown',tokDown);
-  tok.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){G.sel=!G.sel;tok.classList.toggle('sel',G.sel)}});
-  $$('.dock',panel).forEach(function(d){d.onclick=function(){if(G.sel||true)dropOn(d.getAttribute('data-k'),d)}});
-  setHint('المشروع المحدّد مضاء على الخريطة · صنّفه بحسب دوره');
+  $$('.gcard',panel).forEach(function(c){var p=PBY[c.getAttribute('data-id')];if(!G.done[p.id])c.addEventListener('pointerdown',function(e){cardDown(e,p,c)})});
+  var hb=$('#ghint');if(hb)hb.onclick=function(){if(!G.sel)return;G.hintUsed[G.sel.id]=1;var g=GBY[G.sel.gov];clearGlow();g.glow='#ff8a3d';g.liftT=8;setTimeout(function(){if(G&&G.stage===1)clearGlow()},2800);
+    $('#fb').className='fb';$('#fb').innerHTML='المنطقة المضاءة هي محافظة <b>'+GOVN[G.sel.gov]+'</b>.'};
+  setHint('اسحب البطاقة إلى الأيقونة المناسبة على الخريطة');
 }
-function tokDown(e){
+function cardDown(e,p,card){
   if(G.busy)return;e.preventDefault();
-  var tok=e.currentTarget,r=tok.getBoundingClientRect(),ghost=tok.cloneNode(true);
-  ghost.className='token fly';ghost.style.left=r.left+'px';ghost.style.top=r.top+'px';ghost.style.width=r.width+'px';document.body.appendChild(ghost);
-  var ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY,moved=false;tok.style.opacity='.35';
-  function mv(ev){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)moved=true;ghost.style.left=(ev.clientX-ox)+'px';ghost.style.top=(ev.clientY-oy)+'px';
-    $$('.dock',panel).forEach(function(d){var b=d.getBoundingClientRect();d.classList.toggle('over',ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom)});}
+  var r=card.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,moved=false,ghost=null,ox=r.left+r.width/2,oy=r.top+r.height/2,hov=null;
+  function mv(ev){
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>7){moved=true;ghost=card.cloneNode(true);ghost.className='gcard ghost';ghost.style.setProperty('--c','#ff8a3d');document.body.appendChild(ghost);card.style.opacity='.35';}
+    if(moved){ghost.style.left=(ev.clientX-90)+'px';ghost.style.top=(ev.clientY-34)+'px';gl(true,ox,oy,ev.clientX,ev.clientY);
+      var np=nearPin(ev,60);if(np!==hov){if(hov)hov.el.classList.remove('over');hov=np;if(hov)hov.el.classList.add('over');}}
+  }
   function up(ev){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
-    ghost.remove();tok.style.opacity='';var tgt=null;
-    $$('.dock',panel).forEach(function(d){var b=d.getBoundingClientRect();d.classList.remove('over');if(ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom)tgt=d;});
-    if(moved&&tgt)dropOn(tgt.getAttribute('data-k'),tgt);else if(!moved){G.sel=!G.sel;tok.classList.toggle('sel',G.sel);}}
+    gl(false);if(ghost)ghost.remove();card.style.opacity='';if(hov)hov.el.classList.remove('over');
+    if(ev.type==='pointercancel')return;
+    if(moved){var tgt=nearPin(ev,44);if(tgt)attempt(p,tgt);}
+    else{G.sel=(G.sel&&G.sel.id===p.id)?null:p;renderMatch('اضغط الآن على أيقونة الموقع في الخريطة.','');}}
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 }
-function dropOn(k,dock){
-  if(G.busy||G.stage!==2)return;var p=G.order[G.i];
-  if(k===p.sector){
-    var gain=G.att===0?5:G.att===1?3:1;G.pts+=gain;G.busy=true;
-    p.neutral=false;p.el.classList.remove('neutral');bursts.push({X:p.X,Z:p.Z,t0:performance.now(),c:SECT[k].color});
-    renderClassify('<b>أحسنت!</b> '+esc(p.why),'ok');
-    setTimeout(function(){G.i++;G.att=0;G.busy=false;G.sel=false;if(G.i>=PROJ.length)gameEnd();else renderClassify('اسحب المشروع إلى القطاع الذي ينتمي إليه.','');},2400);
+function attempt(card,pin){
+  if(!G||G.stage!==1||G.busy||G.done[card.id])return;
+  if(card.id===pin.id){
+    var a=G.att[card.id]||0,gain=a===0?10:a===1?6:3;if(G.hintUsed[card.id])gain=Math.max(1,gain-2);
+    G.pts+=gain;G.n++;G.done[card.id]=1;G.sel=null;clearGlow();
+    pin.neutral=false;pin.el.classList.remove('neutral','blank');pin.el.classList.add('show','pop');bursts.push({X:pin.X,Z:pin.Z,t0:performance.now(),c:SECT[pin.sector].color});
+    renderMatch('<b>أحسنت!</b> '+esc(pin.name)+' — '+esc(pin.loc)+'.','ok');
+    if(G.n>=PROJ.length){G.busy=true;setTimeout(startClassify,2400);}
   }else{
-    G.att++;dock.classList.add('shake');setTimeout(function(){dock.classList.remove('shake')},420);
-    if(G.att>=2){G.busy=true;p.neutral=false;p.el.classList.remove('neutral');
-      renderClassify('القطاع الصحيح هو «'+SECT[p.sector].name+'». '+esc(p.why),'no');
-      setTimeout(function(){G.i++;G.att=0;G.busy=false;G.sel=false;if(G.i>=PROJ.length)gameEnd();else renderClassify('اسحب المشروع إلى القطاع الذي ينتمي إليه.','');},3200);}
-    else{var f=$('#fb');f.className='fb no';f.innerHTML='ليس هذا القطاع. تذكّر دور المشروع: «'+esc(p.clue.replace(/\.$/,''))+'». جرّب قطاعًا آخر.';}
+    G.att[card.id]=(G.att[card.id]||0)+1;var n=G.att[card.id];
+    pin.el.classList.add('shake');setTimeout(function(){pin.el.classList.remove('shake')},480);
+    var c=$$('.gcard',panel).filter(function(x){return x.getAttribute('data-id')===card.id})[0];if(c){c.classList.add('shake');setTimeout(function(){c.classList.remove('shake')},480)}
+    if(n>=3){var right=card;G.busy=true;G.n++;G.done[card.id]=1;G.sel=null;
+      right.neutral=false;right.el.classList.remove('neutral','blank');right.el.classList.add('show','pop');bursts.push({X:right.X,Z:right.Z,t0:performance.now(),c:'#d92d4a'});
+      renderMatch('هذا موقع «'+esc(right.name)+'». '+esc(right.loc)+'.','no');
+      setTimeout(function(){G.busy=false;if(G.n>=PROJ.length)startClassify();},2200);}
+    else{var dx=card.X-pin.X,dz=card.Z-pin.Z,msg='ليست هذه الأيقونة.';
+      if(n>=2)msg+=' الموقع الصحيح إلى جهة <b>'+dirText(dx,dz)+'</b> من الأيقونة التي اخترتها.';else msg+=' جرّب أيقونة أخرى.';
+      renderMatch(msg,'no');}
+  }
+}
+
+/* المرحلة الثانية: وصّل المشروع بقطاعه */
+function startClassify(){
+  panel.className='dock';resize();G.stage=2;G.n=0;G.done={};G.att={};G.sel=null;G.busy=false;
+  PROJ.forEach(function(p){visible[p.id]=true;p.neutral=true;p.el.classList.remove('blank','pop');p.el.classList.add('neutral','show')});
+  G.cnt={oil:0,ind:0,log:0,food:0};
+  renderClassify('اسحب أيقونة المشروع من الخريطة إلى القطاع المناسب له، أو اضغط الأيقونة ثم القطاع.','');
+}
+function renderClassify(msg,cls){
+  panel.innerHTML='<div class="ph"><h2>صنّف المشروع <small style="color:var(--mut);font-size:12px">'+G.n+'/'+PROJ.length+'</small></h2>'+scoreHTML()+'</div>'+dots()+
+  '<div class="docks">'+Object.keys(SECT).map(function(k){var s=SECT[k];return '<button class="dock" data-k="'+k+'" style="--c:'+s.color+'">'+ICON[k]+'<span>'+s.name+(G.cnt[k]?' <b style="direction:ltr;display:inline-block">×'+G.cnt[k]+'</b>':'')+'</span></button>'}).join('')+'</div>'+
+  '<div class="fb '+(cls||'')+'" id="fb">'+msg+'</div>';
+  $$('.dock',panel).forEach(function(d){d.onclick=function(){if(G.sel)dropOn(G.sel,d.getAttribute('data-k'),d)}});
+  PROJ.forEach(function(q){q.el.classList.toggle('sel',!!(G.sel&&G.sel.id===q.id))});selectedId=G.sel?G.sel.id:null;
+  setHint('اسحب أيقونة المشروع من الخريطة إلى قطاعه');
+}
+function pinDown(e,p){
+  if(G.busy)return;var sx=e.clientX,sy=e.clientY,moved=false,ghost=null;
+  function mv(ev){if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>7){moved=true;ghost=document.createElement('div');ghost.className='chipghost';ghost.textContent=p.name;document.body.appendChild(ghost);}
+    if(moved){ghost.style.left=(ev.clientX-60)+'px';ghost.style.top=(ev.clientY-50)+'px';
+      $$('.dock',panel).forEach(function(d){var b=d.getBoundingClientRect();d.classList.toggle('over',ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom)});}}
+  function up(ev){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+    if(ghost)ghost.remove();var tgt=null;$$('.dock',panel).forEach(function(d){var b=d.getBoundingClientRect();d.classList.remove('over');if(ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom)tgt=d});
+    if(moved&&tgt)dropOn(p,tgt.getAttribute('data-k'),tgt);else if(!moved){G.sel=(G.sel&&G.sel.id===p.id)?null:p;renderClassify(G.sel?'اضغط الآن على القطاع المناسب لـ«'+esc(p.name)+'».':'اسحب أيقونة المشروع إلى قطاعه.','');}}
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+}
+function finishClassify(p,fail){
+  G.done[p.id]=1;G.n++;G.cnt[p.sector]++;G.sel=null;G.busy=false;p.neutral=false;p.el.classList.remove('neutral','sel');
+  bursts.push({X:p.X,Z:p.Z,t0:performance.now(),c:fail?'#d92d4a':SECT[p.sector].color});
+}
+function dropOn(p,k,dock){
+  if(!G||G.stage!==2||G.busy||G.done[p.id])return;
+  if(k===p.sector){var a=G.att[p.id]||0,gain=a===0?5:a===1?3:1;G.pts+=gain;finishClassify(p,false);G.busy=true;
+    renderClassify('<b>أحسنت!</b> '+esc(p.why),'ok');
+    setTimeout(function(){G.busy=false;if(G.n>=PROJ.length)gameEnd();else renderClassify('اسحب أيقونة مشروع آخر إلى قطاعه.','');},2200);
+  }else{
+    G.att[p.id]=(G.att[p.id]||0)+1;dock.classList.add('shake');setTimeout(function(){dock.classList.remove('shake')},440);
+    p.el.classList.add('shake');setTimeout(function(){p.el.classList.remove('shake')},480);
+    if(G.att[p.id]>=2){finishClassify(p,true);G.busy=true;renderClassify('القطاع الصحيح لـ«'+esc(p.name)+'» هو «'+SECT[p.sector].name+'». '+esc(p.why),'no');
+      setTimeout(function(){G.busy=false;if(G.n>=PROJ.length)gameEnd();else renderClassify('اسحب أيقونة مشروع آخر إلى قطاعه.','');},3000);}
+    else{var f=$('#fb');f.className='fb no';f.innerHTML='ليس هذا القطاع. تذكّر وصف المشروع: «'+esc(p.sc)+'». جرّب قطاعًا آخر.';}
   }
 }
 function gameEnd(){
-  G.stage=3;selectedId=null;PROJ.forEach(function(p){p.el.classList.remove('sel');p.neutral=false;p.el.classList.remove('neutral','pop');p.el.classList.add('show')});
+  G.stage=3;selectedId=null;PROJ.forEach(function(p){p.el.classList.remove('sel','blank');p.neutral=false;p.el.classList.remove('neutral','pop');p.el.classList.add('show')});
   var max=PROJ.length*15,r=G.pts/max;
   var rank=r>=.85?'مخطِّط متميّز':r>=.6?'مخطِّط ماهر':'مخطِّط مبتدئ';
   var tip=r>=.85?'أتممت المهمة بإتقان، وأصبحت الخريطة مضاءة بكل مشاريعها.':r>=.6?'أداء جيد؛ راجع المشاريع في وضع الاستكشاف وأعد المحاولة.':'راجع المشاريع في وضع الاستكشاف ثم أعد المحاولة.';
+  panel.className='modal';resize();
   panel.innerHTML='<div class="ph"><h2>اكتملت المهمة</h2></div><div class="big">'+G.pts+'/'+max+'</div><div class="rank">'+rank+'</div>'+
   '<p class="sub" style="text-align:center;font-size:13.5px">'+tip+'</p>'+
-  '<div class="list">'+Object.keys(SECT).map(function(k){var s=SECT[k];
-    return '<div class="item" style="--c:'+s.color+'"><span class="ic">'+ICON[k]+'</span><span><b>'+s.name+'</b><small>'+PROJ.filter(function(p){return p.sector===k}).map(function(p){return p.name}).join(' · ')+'</small></span></div>'}).join('')+'</div>'+
   '<div class="row"><button class="btn grow" id="again">أعد المهمة</button><button class="btn ghost grow" id="toex">وضع الاستكشاف</button></div>';
-  $('#again').onclick=function(){gameIntro();startLocate()};
+  $('#again').onclick=function(){gameIntro();startMatch()};
   $('#toex').onclick=function(){setMode('explore')};
   setHint('الخريطة مضاءة بمشاريعها وقطاعاتها');
   PROJ.forEach(function(p,i){setTimeout(function(){bursts.push({X:p.X,Z:p.Z,t0:performance.now(),c:SECT[p.sector].color})},i*160)});
@@ -912,15 +1067,13 @@ function onOri(e){
   oriOn=true;
 }
 function arPanel(state,msg){
-  panel.innerHTML='<div class="ph"><h2>الواقع المعزز</h2></div><div class="arbox">'+
-  (state==='idle'?'<p class="sub" style="font-size:13.5px;line-height:1.9">تظهر الخريطة المجسّمة فوق صورة الكاميرا كأنها موضوعة على سطح أمامك. سيطلب المتصفح إذن الكاميرا، ولا تُحفظ أي صورة.</p>'+
-  '<ol><li>وجّه الكاميرا نحو طاولة أو أرض مستوية.</li><li>حرّك الجهاز حول الخريطة لتراها من الجهات كلها.</li><li>اضغط على أيقونة مشروع لتقرأ معلوماته.</li></ol>'+
-  '<button class="btn" id="arstart">تشغيل الكاميرا</button>':
-  state==='on'?'<p class="sub" style="font-size:13.5px;line-height:1.9">اضغط على اسم أي مشروع لعرض معلوماته. اقرص للتكبير، وحرّك الجهاز لترى الخريطة من زوايا مختلفة.</p><button class="btn ghost small" id="arstop">إيقاف الكاميرا</button>':
-  '<div class="fb no">'+msg+'</div><button class="btn" id="arstart">حاول مرة أخرى</button>')+'</div>';
+  panel.className=state==='on'?'mini':'';
+  panel.innerHTML=state==='idle'?'<div class="ph"><h2>الواقع المعزز</h2></div><div class="arbox"><p class="sub" style="font-size:13.5px;line-height:1.9">تظهر الخريطة المجسّمة فوق صورة الكاميرا كأنها موضوعة على سطح أمامك. سيطلب المتصفح إذن الكاميرا، ولا تُحفظ أي صورة.</p>'+
+  '<ol><li>وجّه الكاميرا نحو طاولة أو أرض مستوية.</li><li>حرّك الجهاز حول الخريطة لتراها من الجهات كلها.</li><li>اضغط على اسم مشروع لتفتح خريطته الذهنية.</li></ol><button class="btn" id="arstart">تشغيل الكاميرا</button></div>':
+  state==='on'?'<button class="btn ghost small" id="arstop">إيقاف الكاميرا</button>':
+  '<div class="arbox"><div class="fb no">'+msg+'</div><button class="btn" id="arstart">حاول مرة أخرى</button></div>';
   var b=$('#arstart');if(b)b.onclick=startAR;
   var s=$('#arstop');if(s)s.onclick=function(){setMode('explore')};
-  $$('.item',panel).forEach(function(it){it.onclick=function(){showProject(it.getAttribute('data-id'))}});
 }
 async function startAR(){
   try{
@@ -949,8 +1102,8 @@ function stopAR(){
 /* ================= الأوضاع ================= */
 function setMode(m){
   if(AR&&m!=='ar')stopAR();
-  bursts.length=0;taps.length=0;mode=m;$$('.tab').forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-mode')===m?'true':'false')});
-  selectedId=null;G=null;dimSector=null;showGovNames=true;PROJ.forEach(function(p){p.neutral=false;p.el.classList.remove('neutral','sel','show','pop')});
+  closeMM();document.body.setAttribute('data-m',m);panel.className='';bursts.length=0;taps.length=0;mode=m;$$('.tab').forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-mode')===m?'true':'false')});
+  selectedId=null;G=null;dimSector=null;showGovNames=true;PROJ.forEach(function(p){p.neutral=false;p.el.classList.remove('neutral','sel','show','pop','blank','over','shake')});gl(false);
   if(m==='explore'){userMoved=false;setView({yaw:0,pitch:PITCH3D});exploreHome();}
   else if(m==='game'){gameIntro();}
   else if(m==='ar'){hidePins();setLegend(false);userMoved=false;setView({yaw:0,pitch:PITCH3D});arPanel('idle');setHint('الواقع المعزز يحتاج إلى كاميرا الجهاز');}
@@ -999,26 +1152,28 @@ var SCN=[
       var gw=GBY.wus,on=l>5;M.paths[MAP.g.findIndex(function(q){return q.id==='wus'})].setAttribute('fill',on?'#ffb199':TONE[8]);
       var k=eo(pr(l,5.2,1));card.setAttribute('opacity',k);card.setAttribute('transform','translate('+((1-k)*60)+',0)');
       line.setAttribute('opacity',k);var sx=150+D.mx*.38,sy=22+(D.my-110)*.38;line.setAttribute('x1',sx);line.setAttribute('y1',sy);line.setAttribute('x2',545);line.setAttribute('y2',150);}}},
- {d:8,cap:'في مهمة التنمية، اقرأ وصف المشروع ثم اضغط على موقعه في الخريطة. التلميح يخبرك بالاتجاه لتقترب من الهدف.',
+ {d:8,cap:'في مهمة التنمية، اسحب بطاقة الوصف وأفلتها على أيقونة المشروع التي تصفها في الخريطة، فتظهر الأيقونة باسمها.',
   build:function(g){var M=mapG(g,300,22,.38);
     var card=E('g',{},g);E('rect',{x:30,y:70,width:230,height:140,rx:20,fill:'#fff',stroke:'#ff8a3d','stroke-width':3,'stroke-dasharray':'8 6'},card);
     [0,1,2,3].forEach(function(i){E('rect',{x:240-(190-i*25),y:96+i*26,width:190-i*25,height:12,rx:6,fill:'#10264a',opacity:.22},card)});
-    var h=hand(g),x1=E('g',{},g),ok=E('g',{},g),ring=E('circle',{r:10,fill:'none',stroke:'#d92d4a','stroke-width':4},x1);
-    var arr=E('text',{x:0,y:0,'font-size':20,'font-weight':900,fill:'#d92d4a','font-family':'inherit','text-anchor':'middle'},x1);arr.textContent='جهة الشمال';
-    var pg=pinG(ok,SECT.food.color,24),rg=E('circle',{r:10,fill:'none',stroke:SECT.food.color,'stroke-width':4},ok);
-    var A={x:400,y:360},B={x:470,y:215};
+    var B={x:470,y:215},S0={x:145,y:140};
+    var q=E('g',{},g);E('circle',{r:24,fill:'#fff',stroke:'#6b7fa6','stroke-width':5},q);E('text',{y:9,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#4a628a','font-family':'inherit'},q).textContent='؟';
+    var ln=E('line',{stroke:'#ff8a3d','stroke-width':5,'stroke-dasharray':'9 7','stroke-linecap':'round'},g);
+    var gh=E('g',{},g);E('rect',{x:-60,y:-26,width:120,height:52,rx:14,fill:'#fff',stroke:'#ff8a3d','stroke-width':3},gh);[0,1].forEach(function(i){E('rect',{x:-44,y:-12+i*14,width:88-i*22,height:8,rx:4,fill:'#10264a',opacity:.25},gh)});
+    var h=hand(g),ok=E('g',{},g),rg=E('circle',{r:10,fill:'none',stroke:SECT.food.color,'stroke-width':4},ok);var pg=pinG(ok,SECT.food.color,24);
     return function(l){var k=eo(pr(l,0,.8));card.setAttribute('transform','translate('+((1-k)*-50)+',0)');card.setAttribute('opacity',k);
-      var t1=pr(l,1.2,1.2),t2=pr(l,4.4,1.2),hx,hy;
-      if(l<4.2){hx=640-(640-A.x)*eo(t1);hy=300-(300-A.y)*eo(t1)}else{hx=A.x+(B.x-A.x)*eo(t2);hy=A.y+(B.y-A.y)*eo(t2)}
-      h.setAttribute('transform','translate('+hx+','+hy+')');h.setAttribute('opacity',l>1&&l<6.4?1:0);
-      var a=pr(l,2.4,.5)*(1-pr(l,4,.4));x1.setAttribute('opacity',a);x1.setAttribute('transform','translate('+A.x+','+A.y+')');arr.setAttribute('transform','translate(0,-48)');ring.setAttribute('r',10+pr(l,2.4,1)*26);
-      var b=pr(l,5.8,.6);ok.setAttribute('opacity',b);ok.setAttribute('transform','translate('+B.x+','+(B.y-(1-bounce(b))*70)+')');rg.setAttribute('r',10+pr(l,5.8,1.2)*34);rg.setAttribute('opacity',1-pr(l,5.8,1.2));}}},
- {d:8,cap:'ثم صنّف كل مشروع: اسحبه إلى القطاع المناسب له، فتحصل على نقاط عند كل إجابة صحيحة.',
+      var t=eo(pr(l,1.4,2.4)),x=S0.x+(B.x-S0.x)*t,y=S0.y+(B.y-S0.y)*t,drag=l>1.2&&l<3.9;
+      gh.setAttribute('transform','translate('+x+','+y+') rotate(-3)');gh.setAttribute('opacity',drag?1:0);
+      ln.setAttribute('x1',S0.x);ln.setAttribute('y1',S0.y);ln.setAttribute('x2',x);ln.setAttribute('y2',y);ln.setAttribute('opacity',drag?1:0);
+      h.setAttribute('transform','translate('+(x+34)+','+(y+22)+')');h.setAttribute('opacity',l>1&&l<4.4?1:0);
+      var b=pr(l,3.9,.6);q.setAttribute('transform','translate('+B.x+','+B.y+')');q.setAttribute('opacity',b>0?0:1);
+      ok.setAttribute('opacity',b);ok.setAttribute('transform','translate('+B.x+','+(B.y-(1-bounce(b))*70)+')');rg.setAttribute('r',10+pr(l,3.9,1.2)*34);rg.setAttribute('opacity',1-pr(l,3.9,1.2));}}},
+ {d:8,cap:'ثم صنّف كل مشروع: اسحب أيقونته من الخريطة إلى القطاع المناسب له، فتحصل على نقاط عند كل إجابة صحيحة.',
   build:function(g){var keys=Object.keys(SECT),docks=[];
     keys.forEach(function(k,i){var s=SECT[k],x=60+i*180,d=E('g',{transform:'translate('+x+',300)'},g);E('rect',{width:160,height:96,rx:20,fill:s.color,opacity:.14,stroke:s.color,'stroke-width':3,'stroke-dasharray':'8 6'},d);
       E('text',{x:80,y:58,'text-anchor':'middle','font-size':17,'font-weight':900,fill:'#10264a','font-family':'inherit'},d).textContent=s.name.length>16?s.name.slice(0,s.name.indexOf(' ',6)):s.name;
       var sub=s.name.length>16?s.name.slice(s.name.indexOf(' ',6)+1):'';if(sub)E('text',{x:80,y:80,'text-anchor':'middle','font-size':17,'font-weight':900,fill:'#10264a','font-family':'inherit'},d).textContent=sub;docks.push(d)});
-    var tk=E('g',{},g);E('rect',{x:-100,y:-26,width:200,height:52,rx:16,fill:'#fff',stroke:'#10264a','stroke-opacity':.2,'stroke-width':2},tk);E('text',{y:8,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#10264a','font-family':'inherit'},tk).textContent='اسم المشروع';
+    var tk=E('g',{},g);pinG(tk,SECT.food.color,30);
     var h=hand(g),st=E('g',{},g);E('text',{'text-anchor':'middle','font-size':38,'font-weight':900,fill:'#e8412b','font-family':'inherit',style:'direction:ltr;unicode-bidi:isolate'},st).textContent='+5 ★';
     var tgt=680,ty=348;
     return function(l){var k=eo(pr(l,.8,2.6)),tx=400+(tgt-400)*k-0,y=130+(ty-130)*k;if(l<.8){tx=400;y=130}
